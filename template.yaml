@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31 # AWS SAMを使用するとLambdaの定義が楽になります
+Description: Alexa and Slack Shopping List Backend
+
+Resources:
+  # 1. DynamoDBテーブルの定義
+  ShoppingListTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ShoppingList
+      AttributeDefinitions:
+        - AttributeName: item_name
+          AttributeType: S
+      KeySchema:
+        - AttributeName: item_name
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      # TTL（3日で自動削除）の設定
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  # 2. Slack用Lambda関数の定義
+  SlackHandlerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: SlackShoppingListHandler
+      Handler: slack_handler.lambda_handler
+      Runtime: nodejs20.x
+      CodeUri: ./src/ # ローカルのソースコード場所
+      Policies:
+        - DynamoDBCrudPolicy: # DynamoDBの読み書き権限を付与
+            TableName: ShoppingList
+    Metadata: # AWS SAM native esbuild support for compiling TS
+      BuildMethod: esbuild
+      BuildProperties:
+        Minify: true
+        Target: "es2020"
+        EntryPoints: 
+          - slack_handler.ts
