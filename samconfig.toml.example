@@ -1,0 +1,15 @@
+version = 0.1
+
+# デフォルト環境の設定
+# このファイルをコピーして samconfig.toml を作成し、各値を自環境に合わせて編集してください。
+# samconfig.toml は .gitignore に追加されており、リポジトリにはコミットされません。
+[default.deploy.parameters]
+stack_name        = "YOUR_STACK_NAME"
+s3_bucket         = "YOUR_S3_BUCKET_NAME"
+region            = "ap-northeast-1"
+capabilities      = "CAPABILITY_IAM"
+role_arn          = "arn:aws:iam::YOUR_ACCOUNT_ID:role/YOUR_DEPLOY_ROLE"
+parameter_overrides = [
+  "AlexaSkillId=amzn1.ask.skill.YOUR_SKILL_ID",
+  "DynamoTableName=ShoppingList"
+]

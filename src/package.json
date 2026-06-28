@@ -5,7 +5,8 @@
   "main": "slack_handler.js",
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.500.0",
-    "@aws-sdk/lib-dynamodb": "^3.500.0"
+    "@aws-sdk/lib-dynamodb": "^3.500.0",
+    "ask-sdk-core": "^2.14.0"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.130",

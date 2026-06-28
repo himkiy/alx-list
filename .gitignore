@@ -1,0 +1,16 @@
+# 依存パッケージ
+node_modules/
+
+# TypeScriptビルド成果物
+dist/
+*.js.map
+
+# AWS SAM ビルド成果物
+.aws-sam/
+
+# 環境依存の設定ファイル（samconfig.toml.example をコピーして作成）
+samconfig.toml
+
+# OS
+.DS_Store
+Thumbs.db
